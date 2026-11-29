@@ -1,15 +1,16 @@
 import os
 from pathlib import Path
-from sqlalchemy.engine import make_url
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
+
 import pytest
+from dotenv import load_dotenv
 from fastapi.testclient import TestClient
-from app.main import app
-from app.db.database import get_db
+from sqlalchemy import create_engine
+from sqlalchemy.engine import make_url
+from sqlalchemy.orm import Session, sessionmaker
+
 from app.core import email as email_module
-from sqlalchemy.orm import Session
+from app.db.database import get_db
+from app.main import app
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -19,7 +20,7 @@ TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
 
 if not TEST_DATABASE_URL:
     raise RuntimeError(
-        "TEST_DATABASE_URL is missing from .env.test"
+        "TEST_DATABASE_URL is missing from environment or .env.test"
     )
 
 database_name = make_url(TEST_DATABASE_URL).database

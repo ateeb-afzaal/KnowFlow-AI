@@ -1,5 +1,5 @@
-from sqlalchemy import text
 from conftest import test_engine
+from sqlalchemy import text
 
 with test_engine.connect() as connection:
     result = connection.execute(text("SELECT current_database()"))

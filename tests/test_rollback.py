@@ -1,8 +1,7 @@
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.workspaces.models import Workspace
-
 
 
 def test_workspace_rollback(db_session: Session):

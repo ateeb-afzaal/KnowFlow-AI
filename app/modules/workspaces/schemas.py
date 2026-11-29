@@ -1,7 +1,6 @@
 from datetime import datetime
-from pydantic import field_validator
-from pydantic import BaseModel, Field, ConfigDict
 
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class WorkspaceCreate(BaseModel):

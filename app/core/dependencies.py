@@ -1,5 +1,5 @@
 from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
 from sqlalchemy.orm import Session
 
@@ -37,8 +37,8 @@ def get_current_user(
         if user_id <= 0:
             raise ValueError()
 
-    except (JWTError, ValueError, KeyError, TypeError):
-        raise error
+    except (JWTError, ValueError, KeyError, TypeError) as exc:
+        raise error from exc
 
     user = db.get(User, user_id)
 

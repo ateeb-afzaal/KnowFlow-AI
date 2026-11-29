@@ -1,7 +1,7 @@
 
 from pydantic import ValidationError
-from app.modules.users.schemas import UserCreate
 
+from app.modules.users.schemas import UserCreate
 
 # Test 1: Valid registration data
 print("TEST 1: Valid user")
