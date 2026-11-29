@@ -1,23 +1,22 @@
-from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, status
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
-from app.db.database import get_db
-from app.core.security import create_access_token, verify_password
 from app.core.dependencies import get_current_user
 from app.core.email import send_welcome_email
-
+from app.core.security import create_access_token, verify_password
+from app.db.database import get_db
+from app.modules.users.crud import (
+    create_user,
+    get_user_by_email,
+    get_user_by_username,
+)
 from app.modules.users.models import User
 from app.modules.users.schemas import (
-    UserCreate,
-    UserResponse,
-    UserLogin,
     TokenResponse,
-)
-from app.modules.users.crud import (
-    get_user_by_username,
-    get_user_by_email,
-    create_user,
+    UserCreate,
+    UserLogin,
+    UserResponse,
 )
 
 router = APIRouter(prefix="/users", tags=["Users"])
@@ -41,9 +40,9 @@ def register_user(
 
     try:
         new_user = create_user(db, user_data)
-    except IntegrityError:
+    except IntegrityError as exc:
         db.rollback()
-        raise HTTPException(409, "Username or email already registered")
+        raise HTTPException(409, "Username or email already registered") from exc
 
     background_tasks.add_task(
         send_welcome_email,

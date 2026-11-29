@@ -1,5 +1,6 @@
 import pytest
 
+
 @pytest.fixture
 def sample_workspace_name():
     return "Test Workspace"

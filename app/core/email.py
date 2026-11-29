@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -15,7 +15,7 @@ def send_welcome_email(
     name: str,
     log_path: Path | None = None,
 ) -> None:
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
     log_file = log_path or DEFAULT_EMAIL_LOG_PATH
     safe_recipient = _sanitize_log_field(recipient)
     safe_name = _sanitize_log_field(name)

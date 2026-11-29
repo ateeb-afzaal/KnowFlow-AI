@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
-from app.modules.workspaces.router import router as workspace_router
 from app.modules.users.router import router as users_router
+from app.modules.workspaces.router import router as workspace_router
 
 app = FastAPI()
 

@@ -1,3 +1,5 @@
+from datetime import UTC, datetime, timedelta
+
 from fastapi.testclient import TestClient
 from jose import jwt
 
@@ -98,5 +100,44 @@ def test_users_me_rejects_missing_or_invalid_tokens(client: TestClient):
     assert client.get(
         "/users/me",
         headers={"Authorization": f"Bearer {token_without_exp}"},
+    ).status_code == 401
+
+    expired_token = jwt.encode(
+        {
+            "sub": "1",
+            "exp": datetime.now(UTC) - timedelta(minutes=5),
+        },
+        settings.JWT_SECRET_KEY,
+        algorithm="HS256",
+    )
+    assert client.get(
+        "/users/me",
+        headers={"Authorization": f"Bearer {expired_token}"},
+    ).status_code == 401
+
+    wrong_secret_token = jwt.encode(
+        {
+            "sub": "1",
+            "exp": datetime.now(UTC) + timedelta(minutes=5),
+        },
+        "wrong-secret-key",
+        algorithm="HS256",
+    )
+    assert client.get(
+        "/users/me",
+        headers={"Authorization": f"Bearer {wrong_secret_token}"},
+    ).status_code == 401
+
+    missing_user_token = jwt.encode(
+        {
+            "sub": "999999",
+            "exp": datetime.now(UTC) + timedelta(minutes=5),
+        },
+        settings.JWT_SECRET_KEY,
+        algorithm="HS256",
+    )
+    assert client.get(
+        "/users/me",
+        headers={"Authorization": f"Bearer {missing_user_token}"},
     ).status_code == 401
 
