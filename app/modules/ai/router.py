@@ -3,7 +3,7 @@ from groq import GroqError
 from pydantic import ValidationError
 
 from app.core.dependencies import get_current_user
-from app.modules.ai.chains import create_chat_chain
+from app.modules.ai.chains import create_chat_chain, create_workspace_suggestion_chain
 from app.modules.ai.schemas import (
     ChatRequest,
     ChatResponse,
@@ -57,4 +57,23 @@ def langchain_chat(request: ChatRequest):
         raise HTTPException(
             status_code=502,
             detail="LangChain AI service is temporarily unavailable.",
+        ) from None
+
+
+
+@router.post(
+    "/langchain-workspace-suggestions",
+    response_model=WorkspaceSuggestionResponse,
+)
+def langchain_workspace_suggestions(request: WorkspaceSuggestionRequest):
+    try:
+        chain = create_workspace_suggestion_chain()
+        suggestion = chain.invoke({"description": request.description})
+
+        return WorkspaceSuggestionResponse(suggestion=suggestion)
+
+    except GroqError:
+        raise HTTPException(
+            status_code=502,
+            detail="LangChain workspace suggestion service unavailable.",
         ) from None
