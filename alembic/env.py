@@ -2,6 +2,7 @@ from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config, pool
 
+import app.modules.documents.models  # noqa: F401
 import app.modules.users.models  # noqa: F401
 import app.modules.workspaces.models  # noqa: F401
 from alembic import context

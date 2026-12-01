@@ -5,6 +5,7 @@ from sqlalchemy import DateTime, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.database import Base
+from app.modules.documents.models import Document
 
 if TYPE_CHECKING:
     from app.modules.users.models import User
@@ -33,4 +34,9 @@ class Workspace(Base):
 
     owner: Mapped["User | None"] = relationship(
         back_populates="workspaces"
+    )
+
+    documents: Mapped[list["Document"]] = relationship(
+    back_populates="workspace",
+    cascade="all, delete-orphan",
     )
