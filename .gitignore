@@ -22,3 +22,9 @@ email_checkpoint.log
 # IDE
 .vscode/
 .idea/
+uploads/
+
+# PostgreSQL backups
+*.dump
+*.backup
+*.sql.gz
